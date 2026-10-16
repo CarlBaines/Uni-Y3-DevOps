@@ -1,0 +1,183 @@
+<mxfile host="app.diagrams.net" rtKey="b34fcf59.vGPTZTsBaoBFVgsaCteir97SUiltunnw">
+  <diagram name="Page-1" id="IS5LXex-ae9I3HhfhD_E">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object placeholders="1" c4Name="User Web Browser" c4Type="ContainerScopeBoundary" c4Application="[Safari, Chrome, FireFox, Microsoft Edge]" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-1">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="210" width="420" x="140" y="-30" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Campus Device Loan Management App" c4Type="Container: Vue3 + TypeScript" c4Description="Client-side SPA web app for browsing, reserving and managing student device loans." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-3">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="120" width="240" x="230" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="loans-dev-cb06-rg" c4Type="ContainerScopeBoundary" c4Application="[Microsoft Azure Resource Group in UK South]" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-4">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="960" width="1200" x="-10" y="180" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="loans-dev-cb06-func" c4Type="ContainerScopeBoundary" c4Application="Deployment Node: Azure Function App consumption plan in UK South" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-5">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="210" width="420" x="140" y="450" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Campus Loan API Service" c4Type="Container: TypeScript / Node.js / Azure Functions" c4Description="A REST API backend service responsible for handling business logic, concurrency control, enforcing rule-based access and notifications" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-6">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="120" width="240" x="270" y="480" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-9" parent="1" style="text;whiteSpace=wrap;html=1;fontFamily=Comic Sans MS;" value="" vertex="1">
+          <mxGeometry height="50" width="60" x="260" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-13" parent="1" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/png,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;fontFamily=Comic Sans MS;" value="" vertex="1">
+          <mxGeometry height="87" width="82" x="170" y="496.5" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Type="Relationship" id="KR64NnfX0zSrE0oi4kCp-14">
+          <mxCell edge="1" parent="1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;">
+            <mxGeometry relative="1" width="240" as="geometry">
+              <mxPoint x="350" y="180" as="sourcePoint" />
+              <mxPoint x="350" y="450" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-15" connectable="0" parent="KR64NnfX0zSrE0oi4kCp-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Comic Sans MS;" value="&lt;b&gt;REST API calls over&amp;nbsp;&lt;/b&gt;&lt;div&gt;&lt;b&gt;HTTPS Public Endpoint&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3556" y="1" as="geometry">
+            <mxPoint x="-1" y="-63" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <object placeholders="1" c4Type="Relationship" id="KR64NnfX0zSrE0oi4kCp-16">
+          <mxCell edge="1" parent="1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;">
+            <mxGeometry relative="1" width="240" as="geometry">
+              <mxPoint x="349.5" y="660" as="sourcePoint" />
+              <mxPoint x="349.5" y="820" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-17" connectable="0" parent="KR64NnfX0zSrE0oi4kCp-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Comic Sans MS;" value="&lt;b&gt;Reads/writes loan &amp;amp; waitlist data&amp;nbsp;&lt;/b&gt;&lt;div&gt;&lt;b&gt;[Azure Cosmos DB SDK over HTTPS]&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0901" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <object placeholders="1" c4Name="loans-dev-cb06-db" c4Type="ContainerScopeBoundary" c4Application="Deployment Node: Azure Cosmos DB serverless in UK South" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-18">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="210" width="420" x="140" y="820" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-20" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#1061B0;strokeColor=#001DBC;fontColor=#ffffff;fontFamily=Comic Sans MS;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Loans Database&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;font&gt;[Container: Azure Cosmos DB for NoSQL]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#cccccc&quot;&gt;NoSQL data storage responsible for handling device availability, active loans, reservations, waitlists, user accounts and data population.&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="262.5" x="240" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-21" parent="1" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/png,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;fontFamily=Comic Sans MS;" value="" vertex="1">
+          <mxGeometry height="72" width="77" x="153" y="898" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="loans-dev-cb06-store" c4Type="ContainerScopeBoundary" c4Application="Deployment Node: Azure Storage Account Standard V2 (Static Website enabled) with LRS in UK South" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-22">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="210" width="420" x="710" y="180" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="loans-dev-cb06-funcstore" c4Type="ContainerScopeBoundary" c4Application="Deployment Node: Azure Storage Account Standard V2 LRS in UK South" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-23">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="210" width="420" x="710" y="450" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" id="KR64NnfX0zSrE0oi4kCp-24">
+          <mxCell edge="1" parent="1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;">
+            <mxGeometry relative="1" width="240" x="-0.2941" as="geometry">
+              <Array as="points">
+                <mxPoint x="490" y="300" />
+              </Array>
+              <mxPoint x="490" y="180" as="sourcePoint" />
+              <mxPoint x="710" y="300" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-25" connectable="0" parent="KR64NnfX0zSrE0oi4kCp-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Comic Sans MS;" value="&lt;b&gt;Fetches app files over&lt;/b&gt;&lt;div&gt;&lt;b&gt;HTTPS Public Endpoint&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2722" y="2" as="geometry">
+            <mxPoint x="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <object placeholders="1" c4Type="Relationship" id="KR64NnfX0zSrE0oi4kCp-26">
+          <mxCell edge="1" parent="1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;">
+            <mxGeometry relative="1" width="240" x="-0.56" as="geometry">
+              <mxPoint x="560" y="554.5" as="sourcePoint" />
+              <mxPoint x="710" y="554.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-27" connectable="0" parent="KR64NnfX0zSrE0oi4kCp-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Comic Sans MS;" value="&lt;b&gt;Internal use by&amp;nbsp;&lt;/b&gt;&lt;div&gt;&lt;b&gt;Azure Functions runtime&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0097" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-28" parent="1" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAAFEAAAA9CAYAAADVuYUXAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAN8SURBVHhe7Zo9b9NQFIZfp7bjhgZFlSKlURhKUqoyoG78BWZ2BmZ+Ahv/gZmBnZkJsbJVDLRSq3ZICRFBQgpp4tiuL0t95Z7447S9Q23fR7KO7nvje3VenRN/JIYQQkBzJ2pU0NwcbaICtIkK0CYqwOBeWP4FPmaXAQDWx0uCgY01E03TohPXYJn48fwE789+ULkyvNl+ile9AZUlrHb+MhlRqVJ8/fOLStdgmbgIAypVivlldv4sEzXZaBMVoE1UgDZRAdpEBWgTFaBNVIA2UQHaRAVoExXAegHxbTTE/NKncmVorFl43n1EZQnLxMlkgiDIfn4sM6Zpot1uU1mi21kB2kQFKGnnZrMJ27apXBiWyyVmsxmVJXntrMTEra0tKhUKIQTG4zGVJXkm6nYGYBgGlW6ENlEBtzKR8Q1QaG6aH8tEIQTCMIQQQm5Ax0WH5hMf5+XINhGxhcMwvDYuC2n55eXIujqPx2P4fvpjX6vVKvQtjuu6mE6nVJZYloVOp0NlCcvE0WiEIAgghIBhGJWLpmmi2+1SWySsdsZVaUdRJJR8mcd5sCrx/Pw8s53LjmVZ6PV6VJawTfQ8j8qSt79PcOa7VC4MA3sd79p9Kkts2840kdXO8RJPikU2EABOvAWWYbiSF23tNFgm0gVpLANJecVjFmwTkxbmbFAUkvKKYl6ObBOjikuLRYfmE4/KTKRGxsdlICs/pSbSEo/GD2tr9JRC0TBqsBLeEcTHWbBucY6Pj+F5HkTKHf2Z7+J7sFjRixKfWevYNp0VPYr1eh2DQfrfjdkmum6xb2PuguM42NnZobKE1c60xOlRhfksWJV4dHQE13VhxF6ji6tSB4C/7gI/Z9PU+fs+7jQ2sOmsp847joPd3V05R2GZeHh4iOVyKRem8fXnT7jw0x8L7zsPLBsfXrxcySuK9Xode3t79DQJq51FrOSTYpENBIAL34Pr+yt5RTEPtol04XgsA0l5cY1kmxgtRBfO26AoZOWXVyhsE5FwleZsUCTS8svLkW0i3SB+lIGs/PJyZJkYL/Gk+KS1SU8pFI8ftmDVait5cSuRdYtzcHCA+XxO5crQaDSwv79PZcmtKjE6qF7WeZFTZywTkXP1orFs80pMjB5/kjasQqzVsm1ifScOh0Ocnp5SuTL0+/3MX/tYJmqyya5TDQttogK0iQr4D3+XFeV+5jYhAAAAAElFTkSuQmCC;fontFamily=Comic Sans MS;" value="" vertex="1">
+          <mxGeometry height="61" width="81" x="720" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-29" parent="1" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/png,iVBORw0KGgoAAAANSUhEUgAAAFEAAAA9CAYAAADVuYUXAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAN8SURBVHhe7Zo9b9NQFIZfp7bjhgZFlSKlURhKUqoyoG78BWZ2BmZ+Ahv/gZmBnZkJsbJVDLRSq3ZICRFBQgpp4tiuL0t95Z7447S9Q23fR7KO7nvje3VenRN/JIYQQkBzJ2pU0NwcbaICtIkK0CYqwOBeWP4FPmaXAQDWx0uCgY01E03TohPXYJn48fwE789+ULkyvNl+ile9AZUlrHb+MhlRqVJ8/fOLStdgmbgIAypVivlldv4sEzXZaBMVoE1UgDZRAdpEBWgTFaBNVIA2UQHaRAVoExXAegHxbTTE/NKncmVorFl43n1EZQnLxMlkgiDIfn4sM6Zpot1uU1mi21kB2kQFKGnnZrMJ27apXBiWyyVmsxmVJXntrMTEra0tKhUKIQTG4zGVJXkm6nYGYBgGlW6ENlEBtzKR8Q1QaG6aH8tEIQTCMIQQQm5Ax0WH5hMf5+XINhGxhcMwvDYuC2n55eXIujqPx2P4fvpjX6vVKvQtjuu6mE6nVJZYloVOp0NlCcvE0WiEIAgghIBhGJWLpmmi2+1SWySsdsZVaUdRJJR8mcd5sCrx/Pw8s53LjmVZ6PV6VJawTfQ8j8qSt79PcOa7VC4MA3sd79p9Kkts2840kdXO8RJPikU2EABOvAWWYbiSF23tNFgm0gVpLANJecVjFmwTkxbmbFAUkvKKYl6ObBOjikuLRYfmE4/KTKRGxsdlICs/pSbSEo/GD2tr9JRC0TBqsBLeEcTHWbBucY6Pj+F5HkTKHf2Z7+J7sFjRixKfWevYNp0VPYr1eh2DQfrfjdkmum6xb2PuguM42NnZobKE1c60xOlRhfksWJV4dHQE13VhxF6ji6tSB4C/7gI/Z9PU+fs+7jQ2sOmsp847joPd3V05R2GZeHh4iOVyKRem8fXnT7jw0x8L7zsPLBsfXrxcySuK9Xode3t79DQJq51FrOSTYpENBIAL34Pr+yt5RTEPtol04XgsA0l5cY1kmxgtRBfO26AoZOWXVyhsE5FwleZsUCTS8svLkW0i3SB+lIGs/PJyZJkYL/Gk+KS1SU8pFI8ftmDVait5cSuRdYtzcHCA+XxO5crQaDSwv79PZcmtKjE6qF7WeZFTZywTkXP1orFs80pMjB5/kjasQqzVsm1ifScOh0Ocnp5SuTL0+/3MX/tYJmqyya5TDQttogK0iQr4D3+XFeV+5jYhAAAAAElFTkSuQmCC;fontFamily=Comic Sans MS;" value="" vertex="1">
+          <mxGeometry height="61" width="81" x="720" y="550" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Auth Server" c4Type="Software System: Auth0" c4Description="External Identity Provider" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-30">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="120" width="240" x="270" y="1285" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="loans-dev-cb06-auth" c4Type="SystemScopeBoundary" c4Application="Auth0 development tenant" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-31">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="210" width="400" x="150" y="1250" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;i&gt;The Loans App static files are deployed here but fetched and executed within the user&#39;s web browser&lt;/i&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="880" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;i&gt;An Azure Functions app requires a storage account for platform operations. It supports the Function app but is not nor does it contain a storage container&lt;/i&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="880" y="525" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Type="Relationship" id="KR64NnfX0zSrE0oi4kCp-34">
+          <mxCell edge="1" parent="1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=1;edgeStyle=orthogonalEdgeStyle;curved=0;">
+            <mxGeometry relative="1" width="240" x="-0.684" as="geometry">
+              <Array as="points">
+                <mxPoint x="-90" y="70" />
+                <mxPoint x="-90" y="1345" />
+              </Array>
+              <mxPoint x="140" y="70" as="sourcePoint" />
+              <mxPoint x="150" y="1345" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-35" connectable="0" parent="KR64NnfX0zSrE0oi4kCp-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;b&gt;Authenticates users and gets&amp;nbsp;&lt;/b&gt;&lt;div&gt;&lt;b&gt;JWT access tokens [OAuth2/ OIDC over HTTPS]&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0172" as="geometry">
+            <mxPoint x="-10" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <object placeholders="1" c4Name="Email Service" c4Type="External Software System" c4Description="External email delivery platform responsible for sending reservation confirmations, collection notifications and waitlist availibility notifications to students." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-36">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;" vertex="1">
+            <mxGeometry height="120" width="240" x="850" y="1285" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="loans-dev-cb06-email" c4Type="SystemScopeBoundary" c4Application="Email Service" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="KR64NnfX0zSrE0oi4kCp-37">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="210" width="400" x="730" y="1250" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" id="KR64NnfX0zSrE0oi4kCp-38">
+          <mxCell edge="1" parent="1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+            <mxGeometry relative="1" width="240" x="-0.7715" as="geometry">
+              <Array as="points">
+                <mxPoint x="510" y="780" />
+                <mxPoint x="970" y="780" />
+              </Array>
+              <mxPoint x="510" y="659.5" as="sourcePoint" />
+              <mxPoint x="970" y="1250" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="KR64NnfX0zSrE0oi4kCp-39" connectable="0" parent="KR64NnfX0zSrE0oi4kCp-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;b&gt;Sends notification emails&amp;nbsp;&lt;/b&gt;&lt;div&gt;&lt;b&gt;(REST API/HTTPS)&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.324" y="6" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

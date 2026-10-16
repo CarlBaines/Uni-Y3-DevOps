@@ -1,0 +1,172 @@
+<mxfile host="app.diagrams.net" rtKey="af8cdeb3.T3Fhj_euCuOVs93tKtNhd8fZ7EpvC37L">
+  <diagram name="Page-1" id="uQ-18-Un6a9aGqigxA9H">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=light-dark(#093e6c, #ededed);" value="" vertex="1">
+          <mxGeometry height="110" width="190" x="90" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#093E6C;" value="" vertex="1">
+          <mxGeometry height="80" width="80" x="145" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: light-dark(rgb(255, 255, 255), rgb(237, 237, 237));&quot;&gt;&lt;font face=&quot;Comic Sans MS&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Unauthenticated User&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="115" x="127.5" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=light-dark(#093e6c, #ededed);" value="" vertex="1">
+          <mxGeometry height="110" width="190" x="310" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#093E6C;" value="" vertex="1">
+          <mxGeometry height="80" width="80" x="365" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: light-dark(rgb(255, 255, 255), rgb(237, 237, 237));&quot;&gt;&lt;font face=&quot;Comic Sans MS&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Registered User&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="347.5" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=light-dark(#093e6c, #ededed);" value="" vertex="1">
+          <mxGeometry height="110" width="190" x="540" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#093E6C;" value="" vertex="1">
+          <mxGeometry height="80" width="80" x="595" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font color=&quot;#ffffff&quot; face=&quot;Comic Sans MS&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;User with Staff permissions&lt;/b&gt;&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="122.5" x="573.75" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;A user who has an account record on the system&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="327.5" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font color=&quot;#ffffff&quot;&gt;A user who has no account record stored on the system&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="107.5" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;A user who has an account record permitting elevated permissions on the system&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="557.5" y="204" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Campus Device Loan Management System" c4Type="Web Application" c4Description="Allow students to borrow devices for study by reserving them for collection and subscribe to an email waiting list " label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="LCcht8lMds5DjDEE-WQ5-15">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=0;strokeColor=#0D5091;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Comic Sans MS;imageWidth=30;imageHeight=30;resizeWidth=1;resizeHeight=1;" vertex="1">
+            <mxGeometry height="120" width="240" x="300" y="510" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" id="LCcht8lMds5DjDEE-WQ5-17">
+          <mxCell edge="1" parent="1" source="LCcht8lMds5DjDEE-WQ5-1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=light-dark(#000000, #b6b6b6);strokeWidth=1;endFill=1;strokeColor=#999999;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.424;exitY=0.985;exitDx=0;exitDy=0;" target="LCcht8lMds5DjDEE-WQ5-15">
+            <mxGeometry relative="1" width="240" x="-0.237" as="geometry">
+              <Array as="points">
+                <mxPoint x="162.5" y="250" />
+                <mxPoint x="162.5" y="330" />
+                <mxPoint x="327.4" y="330" />
+              </Array>
+              <mxPoint x="162.5" y="250" as="sourcePoint" />
+              <mxPoint x="380" y="410" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" id="LCcht8lMds5DjDEE-WQ5-19">
+          <mxCell edge="1" parent="1" source="LCcht8lMds5DjDEE-WQ5-4" style="endArrow=blockThin;html=1;fontSize=10;fontColor=light-dark(#000000, #b6b6b6);strokeWidth=1;endFill=1;strokeColor=#B3B3B3;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.466;exitY=1.007;exitDx=0;exitDy=0;entryX=0.411;entryY=0.027;entryDx=0;entryDy=0;entryPerimeter=0;" target="LCcht8lMds5DjDEE-WQ5-15">
+            <mxGeometry relative="1" width="240" x="-0.6733" as="geometry">
+              <Array as="points" />
+              <mxPoint x="400" y="244" as="sourcePoint" />
+              <mxPoint x="400" y="510" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" id="LCcht8lMds5DjDEE-WQ5-21">
+          <mxCell edge="1" parent="1" source="LCcht8lMds5DjDEE-WQ5-7" style="endArrow=blockThin;html=1;fontSize=10;fontColor=light-dark(#000000, #b6b6b6);strokeWidth=1;endFill=1;strokeColor=#B3B3B3;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.792;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="LCcht8lMds5DjDEE-WQ5-15">
+            <mxGeometry relative="1" width="240" x="-0.6592" as="geometry">
+              <Array as="points">
+                <mxPoint x="635" y="327" />
+                <mxPoint x="490.1" y="327" />
+              </Array>
+              <mxPoint x="600" y="247" as="sourcePoint" />
+              <mxPoint x="490" y="510" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Browse list of supported devices by category&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="170" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Browse list of currently available devices by category&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="325" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-37" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Reserve a device for collection&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="327.5" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-39" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Subscribe for email notifications for waitlisted devices&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="325" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-40" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Mark devices as collected or returned&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="490" y="294" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Authentication Server " c4Type="External Software System - Auth0" c4Description="External Identity Provider" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="LCcht8lMds5DjDEE-WQ5-41">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="120" width="240" x="63.5" y="960" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" id="LCcht8lMds5DjDEE-WQ5-42">
+          <mxCell edge="1" parent="1" source="LCcht8lMds5DjDEE-WQ5-15" style="endArrow=blockThin;html=1;fontSize=10;fontColor=light-dark(#000000, #b6b6b6);strokeWidth=1;endFill=1;strokeColor=#999999;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.183;exitY=0.997;exitDx=0;exitDy=0;entryX=0.437;entryY=-0.015;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;" target="LCcht8lMds5DjDEE-WQ5-41">
+            <mxGeometry relative="1" width="240" x="0.3161" as="geometry">
+              <Array as="points">
+                <mxPoint x="332.7" y="840" />
+                <mxPoint x="299" y="840" />
+                <mxPoint x="299" y="900" />
+                <mxPoint x="173.5" y="900" />
+                <mxPoint x="173.5" y="950" />
+                <mxPoint x="168.4" y="950" />
+              </Array>
+              <mxPoint x="306.5" y="840" as="sourcePoint" />
+              <mxPoint x="213.5" y="960" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Loans Database" c4Type="Backend Database" c4Description="A backend database to hold records of student device loans for collections, returns etc" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="LCcht8lMds5DjDEE-WQ5-43">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="120" width="240" x="620" y="960" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-44" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Allows registered users to sign in and obtain access tokens&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="175" y="700" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Type="Relationship" id="LCcht8lMds5DjDEE-WQ5-45">
+          <mxCell edge="1" parent="1" style="endArrow=blockThin;html=1;fontSize=10;fontColor=light-dark(#000000, #b6b6b6);strokeWidth=1;endFill=1;strokeColor=#999999;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="LCcht8lMds5DjDEE-WQ5-43">
+            <mxGeometry relative="1" width="240" x="0.0865" as="geometry">
+              <Array as="points">
+                <mxPoint x="528.8" y="630" />
+                <mxPoint x="528.8" y="900" />
+                <mxPoint x="606.3" y="900" />
+                <mxPoint x="606.3" y="920" />
+                <mxPoint x="740" y="920" />
+              </Array>
+              <mxPoint x="528.8" y="630" as="sourcePoint" />
+              <mxPoint x="596.25" y="950" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-46" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Stores records of inventory,&amp;nbsp;&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;Comic Sans MS&quot;&gt;devices that have been collected,&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Comic Sans MS&quot;&gt;devices that have been returned,&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Comic Sans MS&quot;&gt;devices flagged for waitlisting etc&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="260" x="505" y="760" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Email Server" c4Type="External Software System" c4Description="Email Service Provider" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="LCcht8lMds5DjDEE-WQ5-47">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="120" width="240" x="330" y="960" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" id="LCcht8lMds5DjDEE-WQ5-48">
+          <mxCell edge="1" parent="1" source="LCcht8lMds5DjDEE-WQ5-15" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;entryX=0.306;entryY=-0.015;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.603;exitY=1.006;exitDx=0;exitDy=0;exitPerimeter=0;">
+            <mxGeometry relative="1" width="240" x="0.7259" as="geometry">
+              <Array as="points">
+                <mxPoint x="444.7" y="951.8" />
+                <mxPoint x="447.3" y="951.8" />
+              </Array>
+              <mxPoint x="456.22000000000014" y="630.4799999999999" as="sourcePoint" />
+              <mxPoint x="447.34000000000003" y="960.0000000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="LCcht8lMds5DjDEE-WQ5-49" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;Sends emails to confirm device collection, return and when a waitlisted device is ready to the users&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="365" y="710" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Azure Functions App" c4Type="ContainerScopeBoundary" c4Application="Loan Management System" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="ByzOqZoK2nkJDli_BWub-1">
+          <mxCell parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="430" width="790" x="30" y="410" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
