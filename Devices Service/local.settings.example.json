@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "COSMOS_ENDPOINT": "https://devices-dev-cb06-cosmos.documents.azure.com:443/",
+    "COSMOS_DATABASE_ID": "devices-dev-db",
+    "COSMOS_CONTAINER_ID": "devices"
+  }
+}

@@ -4,11 +4,10 @@ import { ListDevicesDeps } from '../app/list-devices';
 import { DeviceRepo } from '../domain/device-repo';
 import { CosmosDeviceRepo } from '../infra/cosmos-device-repo';
 
-// Week 4 demonstration target: replace these values with your provisioned
 // Cosmos account endpoint, database and container names. The container uses /id.
 const COSMOS_OPTIONS = {
-  endpoint: 'https://devices-service-cb06-cosmos.documents.azure.com:443/',
-  databaseId: 'devices-db',
+  endpoint: 'https://devices-dev-cb06-cosmos.documents.azure.com:443/',
+  databaseId: 'devices-dev-db',
   containerId: 'devices',
 };
 
