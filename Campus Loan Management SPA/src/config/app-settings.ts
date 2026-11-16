@@ -1,12 +1,10 @@
 export type AppSettings =
   | {
-      readonly reviewsService: 'fake';
-      readonly useSeedData: boolean;
+      readonly devicesService: 'fake';
     }
   | {
-      readonly reviewsService: 'http';
-      readonly reviewsBaseUrl: string;
-      readonly useSeedData: false;
+      readonly devicesService: 'http';
+      readonly devicesBaseUrl: string;
     };
 
 export type PublicEnvironment = Readonly<
@@ -14,38 +12,20 @@ export type PublicEnvironment = Readonly<
 >;
 
 export function parseAppSettings(env: PublicEnvironment): AppSettings {
-  const serviceValue = readString(env.VITE_REVIEWS_SERVICE).toLowerCase();
-  const reviewsService = serviceValue === '' ? 'fake' : serviceValue;
-  if (reviewsService !== 'fake' && reviewsService !== 'http') {
+  const serviceValue = readString(env.VITE_DEVICES_SERVICE).toLowerCase();
+  const devicesService = serviceValue === '' ? 'http' : serviceValue;
+  if (devicesService !== 'fake' && devicesService !== 'http') {
     throw new Error(
-      'VITE_REVIEWS_SERVICE must be either "fake" or "http" when set.',
+      'VITE_DEVICES_SERVICE must be either "fake" or "http" when set.',
     );
   }
 
-  const useSeedData = parseBoolean(
-    env.VITE_USE_SEED_DATA,
-    'VITE_USE_SEED_DATA',
-  );
-  const baseUrlValue = readString(env.VITE_REVIEWS_BASE_URL);
-
-  if (reviewsService === 'fake') {
-    if (baseUrlValue !== '') {
-      throw new Error(
-        'VITE_REVIEWS_BASE_URL is only valid when VITE_REVIEWS_SERVICE is "http".',
-      );
-    }
-    return { reviewsService, useSeedData };
-  }
-
-  if (useSeedData) {
-    throw new Error(
-      'VITE_USE_SEED_DATA cannot be enabled for the HTTP review service.',
-    );
-  }
+  if (devicesService === 'fake') return { devicesService };
   return {
-    reviewsService,
-    reviewsBaseUrl: parseFunctionsBaseUrl(baseUrlValue),
-    useSeedData: false,
+    devicesService,
+    devicesBaseUrl: parseFunctionsBaseUrl(
+      readString(env.VITE_DEVICES_BASE_URL),
+    ),
   };
 }
 
@@ -62,7 +42,7 @@ function parseBoolean(
 function parseFunctionsBaseUrl(value: string): string {
   if (value === '') {
     throw new Error(
-      'VITE_REVIEWS_BASE_URL is required for the HTTP review service.',
+      'VITE_DEVICES_BASE_URL is required for the HTTP device service.',
     );
   }
 
@@ -70,7 +50,7 @@ function parseFunctionsBaseUrl(value: string): string {
   try {
     url = new URL(value);
   } catch {
-    throw new Error('VITE_REVIEWS_BASE_URL must be an absolute URL.');
+    throw new Error('VITE_DEVICES_BASE_URL must be an absolute URL.');
   }
 
   if (
@@ -81,14 +61,14 @@ function parseFunctionsBaseUrl(value: string): string {
     url.hash !== ''
   ) {
     throw new Error(
-      'VITE_REVIEWS_BASE_URL must be a plain HTTP(S) URL without credentials, query or fragment.',
+      'VITE_DEVICES_BASE_URL must be a plain HTTP(S) URL without credentials, query or fragment.',
     );
   }
 
   const pathname = url.pathname.replace(/\/+$/, '');
   if (!pathname.endsWith('/api')) {
     throw new Error(
-      'VITE_REVIEWS_BASE_URL must end with the Functions /api path.',
+      'VITE_DEVICES_BASE_URL must end with the Functions /api path.',
     );
   }
 

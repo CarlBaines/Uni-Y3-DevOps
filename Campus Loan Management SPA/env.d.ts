@@ -1,9 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly VITE_REVIEWS_SERVICE?: string;
-  readonly VITE_REVIEWS_BASE_URL?: string;
-  readonly VITE_USE_SEED_DATA?: string;
+  readonly VITE_DEVICES_SERVICE?: string;
+  readonly VITE_DEVICES_BASE_URL?: string;
 }
 
 declare module '*.vue' {

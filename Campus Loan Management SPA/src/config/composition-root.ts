@@ -1,21 +1,11 @@
-import type { ReviewDeps } from '../app/review-service';
-import { FakeReviewService } from '../infra/fake-review-service';
-import { HttpReviewService } from '../infra/http-review-service';
-import { seedReviews } from '../seed/reviews';
+import type { DeviceService } from '../app/device-service';
+import { FakeDeviceService } from '../infra/fake-device-service';
+import { HttpDeviceService } from '../infra/http-device-service';
 import type { AppSettings } from './app-settings';
 
-export function createReviewDeps(settings: AppSettings): ReviewDeps {
-  if (settings.reviewsService === 'http') {
-    return {
-      reviewService: new HttpReviewService({
-        baseUrl: settings.reviewsBaseUrl,
-      }),
-    };
+export function createDeviceService(settings: AppSettings): DeviceService {
+  if (settings.devicesService === 'http') {
+    return new HttpDeviceService({ baseUrl: settings.devicesBaseUrl });
   }
-
-  return {
-    reviewService: new FakeReviewService({
-      initial: settings.useSeedData ? seedReviews : [],
-    }),
-  };
+  return new FakeDeviceService();
 }

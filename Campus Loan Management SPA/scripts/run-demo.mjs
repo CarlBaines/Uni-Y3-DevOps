@@ -9,7 +9,7 @@ if (!modulePath) {
   console.error('Usage: node scripts/run-demo.mjs /scripts/<demo>.ts');
   process.exitCode = 1;
 } else {
-  const outDir = await mkdtemp(join(tmpdir(), 'reviews-spa-demo-'));
+  const outDir = await mkdtemp(join(tmpdir(), 'devices-spa-demo-'));
   try {
     await build({
       configFile: false,

@@ -1,17 +1,15 @@
-import { createReviewContent } from '../src/domain/review';
+import { createDevice } from '../src/domain/device';
 
-const valid = createReviewContent({
-  rating: 5,
-  title: '  Excellent course example  ',
-  comment: '  The original whitespace is preserved.  ',
-});
-const invalid = createReviewContent({
-  rating: 2.5,
-  title: '   ',
-  comment: '',
+const device = createDevice({
+  id: 'demo-device-1',
+  name: 'Student Laptop',
+  description: 'Portable laptop for coursework.',
+  category: 'Computers',
+  brand: 'Example',
+  model: 'Model 1',
+  quantity: 3,
+  updatedAt: new Date('2026-01-15T12:00:00.000Z'),
 });
 
-console.log('Valid review content:');
-console.log(JSON.stringify(valid, null, 2));
-console.log('Invalid review content:');
-console.log(JSON.stringify(invalid, null, 2));
+console.log('Valid device:');
+console.log(JSON.stringify(device, null, 2));
