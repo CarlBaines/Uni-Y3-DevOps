@@ -23,7 +23,6 @@ let cachedDeviceRepo: DeviceRepo | null = null;
 export const getDeviceRepo = (): DeviceRepo => {
   if (!cachedDeviceRepo) {
     const key = process.env.COSMOS_KEY;
-    let dummy = 'Force Git Commit to trigger build';
     if (!key || key.trim() === '') {
       throw new Error(
         'COSMOS_KEY must be set to a non-empty Cosmos DB account key.',
