@@ -6,9 +6,9 @@ import { CosmosDeviceRepo } from '../infra/cosmos-device-repo';
 
 // Cosmos account endpoint, database and container names. The container uses /id.
 const COSMOS_OPTIONS = {
-  endpoint: 'https://devices-dev-cb06-cosmos.documents.azure.com:443/',
-  databaseId: 'devices-dev-db',
-  containerId: 'devices',
+  endpoint: process.env.COSMOS_ENDPOINT || '',
+  databaseId: process.env.COSMOS_DATABASE_ID || '',
+  containerId: process.env.COSMOS_CONTAINER_ID || '',
 };
 
 // Return only non-secret target values for command-line summaries.
@@ -23,6 +23,7 @@ let cachedDeviceRepo: DeviceRepo | null = null;
 export const getDeviceRepo = (): DeviceRepo => {
   if (!cachedDeviceRepo) {
     const key = process.env.COSMOS_KEY;
+    let dummy = 'Force Git Commit to trigger build';
     if (!key || key.trim() === '') {
       throw new Error(
         'COSMOS_KEY must be set to a non-empty Cosmos DB account key.',
