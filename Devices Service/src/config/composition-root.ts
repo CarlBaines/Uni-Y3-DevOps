@@ -37,3 +37,5 @@ export const getDeviceRepo = (): DeviceRepo => {
 export const createListDevicesDeps = (): ListDevicesDeps => ({
   deviceRepo: getDeviceRepo(),
 });
+
+const ciFailure: number = 'deliberate build failure for CI testing';
