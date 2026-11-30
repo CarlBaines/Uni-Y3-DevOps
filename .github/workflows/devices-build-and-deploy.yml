@@ -72,7 +72,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: functionapp-package
-          path: 'package'
+          path: 'Devices Service/package'
 
       - name: Deploy to Azure Function App
         uses: Azure/functions-action@v1
