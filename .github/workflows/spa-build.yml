@@ -1,3 +1,4 @@
+# Added Azure Storage Connection String secret and VITE_DEVICES_BASE_URL repository variable to GitHub repo settings.
 name: spa-build-and-deploy
 
 on:
