@@ -1,0 +1,44 @@
+name: spa-build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Campus Loan Management SPA/**"
+      - ".github/workflows/spa-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Campus Loan Management SPA/**"
+      - ".github/workflows/spa-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "Campus Loan Management SPA"
+    env:
+      # Vite embeds this public API URL in the app at build time.
+      VITE_API_BASE_URL: https://devices-test-cb06-func.azurewebsites.net/api/devices
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: "Campus Loan Management SPA/package-lock.json"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and build (into ./dist)
+        run: npm run build
