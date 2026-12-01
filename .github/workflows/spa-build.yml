@@ -1,4 +1,4 @@
-name: spa-build
+name: spa-build-and-deploy
 
 on:
   push:
@@ -17,14 +17,15 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: "Campus Loan Management SPA"
     env:
+      # Sets the repository variable to the deployed test Devices API base URL, including /api/.
       # Vite embeds this public API URL in the app at build time.
-      VITE_API_BASE_URL: https://devices-test-cb06-func.azurewebsites.net/api/devices
+      VITE_DEVICES_BASE_URL: ${{ vars.VITE_DEVICES_BASE_URL }}
 
     steps:
       - name: Checkout
@@ -42,3 +43,21 @@ jobs:
 
       - name: Type-check and build (into ./dist)
         run: npm run build
+
+      - name: Deploy to Azure Storage static website
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: azure/CLI@v2
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+        with:
+          inlineScript: |
+            : "${VITE_DEVICES_BASE_URL:?Set the VITE_DEVICES_BASE_URL repository variable to the Test API base URL.}"
+            : "${AZURE_STORAGE_CONNECTION_STRING:?Set the AZURE_STORAGE_CONNECTION_STRING repository secret.}"
+
+            az storage blob upload-batch \
+              --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
+              --destination '$web' \
+              --source dist \
+              --overwrite true
