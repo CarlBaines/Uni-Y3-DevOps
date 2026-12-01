@@ -60,5 +60,5 @@ jobs:
             az storage blob upload-batch \
               --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
               --destination '$web' \
-              --source dist \
+              --source ".github/workflows/Campus Loan Management SPA/dist" \
               --overwrite true
