@@ -19,6 +19,7 @@
     "dist",
     "src/**/*.test.ts",
     "src/**/*.spec.ts",
-    "src/**/__tests__/**"
+    "src/**/__tests__/**",
+    "vitest.config.mts"
   ]
 }

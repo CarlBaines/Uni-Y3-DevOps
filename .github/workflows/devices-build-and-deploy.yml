@@ -4,13 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - "Devices Service/**"
-      - ".github/workflows/devices-build-and-deploy.yml"
+      - 'Devices Service/**'
+      - '.github/workflows/devices-build-and-deploy.yml'
   pull_request:
     branches: [main]
     paths:
-      - "Devices Service/**"
-      - ".github/workflows/devices-build-and-deploy.yml"
+      - 'Devices Service/**'
+      - '.github/workflows/devices-build-and-deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: "Devices Service"
+        working-directory: 'Devices Service'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -31,10 +31,19 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: "Devices Service/package-lock.json"
+          cache-dependency-path: 'Devices Service/package-lock.json'
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Run typecheck
+        run: npm run typecheck
+
+      - name: Run automated unit testing
+        run: npm test
+
+      - name: Run automated unit testing with coverage
+        run: npm run test:coverage
 
       - name: Build (into ./dist)
         run: npm run build
@@ -60,7 +69,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: functionapp-package
-          path: "Devices Service/package"
+          path: 'Devices Service/package'
           if-no-files-found: error
           retention-days: 1
 
@@ -75,7 +84,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: functionapp-package
-          path: "package"
+          path: 'package'
 
       - name: Deploy to Azure Function App
         uses: Azure/functions-action@v1

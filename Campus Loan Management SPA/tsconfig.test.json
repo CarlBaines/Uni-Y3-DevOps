@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "env.d.ts",
+    "src/**/*.test.ts",
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "vitest.config.mts"
+  ]
+}
