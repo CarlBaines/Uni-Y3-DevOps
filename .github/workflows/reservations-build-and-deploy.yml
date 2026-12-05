@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: 'Reservations Service'
+        working-directory: 'Reservation Service'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
