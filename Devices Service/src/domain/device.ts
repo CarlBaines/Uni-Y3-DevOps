@@ -56,12 +56,23 @@ const validateDevice = (params: CreateDeviceParams): void => {
     typeof params.category !== 'string' ||
     params.category.trim() === ''
   ) {
-    throw new DeviceError('category', 'Device category must be a non-empty string.');
+    throw new DeviceError(
+      'category',
+      'Device category must be a non-empty string.',
+    );
   }
-  if (!params.brand || typeof params.brand !== 'string' || params.brand.trim() === '') {
+  if (
+    !params.brand ||
+    typeof params.brand !== 'string' ||
+    params.brand.trim() === ''
+  ) {
     throw new DeviceError('brand', 'Device brand must be a non-empty string.');
   }
-  if (!params.model || typeof params.model !== 'string' || params.model.trim() === '') {
+  if (
+    !params.model ||
+    typeof params.model !== 'string' ||
+    params.model.trim() === ''
+  ) {
     throw new DeviceError('model', 'Device model must be a non-empty string.');
   }
   if (
