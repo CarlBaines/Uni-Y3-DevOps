@@ -90,7 +90,7 @@ jobs:
         uses: Azure/functions-action@v1
         with:
           # Set this repository variable to the existing Test Function App name.
-          app-name: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+          app-name: ${{ vars.DEVICES_FUNCTIONAPP_NAME }}
           package: package
           # Store the complete publishing profile XML in this repository secret.
-          publish-profile: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
+          publish-profile: ${{ secrets.AZURE_DEVICES_PUBLISH_PROFILE }}

@@ -14,16 +14,16 @@ param storageAccountName string
 param hostingPlanName string
 
 @description('Name of the existing Cosmos DB account used by the Test environment. This template does not modify that account.')
-param cosmosAccountName string = 'devices-test-cb06-cosmos'
+param cosmosAccountName string = 'reservations-test-cb06-cosmos'
 
 @description('Resource group containing the existing Cosmos DB account.')
 param cosmosResourceGroupName string = resourceGroup().name
 
-@description('Cosmos DB database used by the Devices service.')
-param cosmosDatabaseId string = 'devices-test-db'
+@description('Cosmos DB database used by the reservations service.')
+param cosmosDatabaseId string = 'reservations-db'
 
-@description('Cosmos DB container used by the Devices service. Its partition key must be /id.')
-param cosmosContainerId string = 'devices'
+@description('Cosmos DB container used by the reservations service. Its partition key must be /id.')
+param cosmosContainerId string = 'reservations'
 
 @description('Azure region for the Function App, hosting plan, and storage account.')
 param location string = resourceGroup().location
