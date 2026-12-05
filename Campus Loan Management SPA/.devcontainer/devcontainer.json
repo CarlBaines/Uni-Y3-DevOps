@@ -1,5 +1,5 @@
 {
-  "name": "DevOps Starter Kit",
+  "name": "Campus Loan SPA Dev Container",
   "image": "ghcr.io/tpdavison/devops-labs:2026-latest",
 
   "features": {},

@@ -1,5 +1,5 @@
 {
-  "name": "DevOps Starter Kit",
+  "name": "Devices Service Dev Container",
   "image": "ghcr.io/tpdavison/devops-labs:latest",
 
   "features": {},
