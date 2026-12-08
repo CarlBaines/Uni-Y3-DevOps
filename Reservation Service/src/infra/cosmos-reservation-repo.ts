@@ -1,53 +1,53 @@
 import { CosmosClient, Container } from '@azure/cosmos';
-import { createDevice, type Device } from '../domain/reservation';
-import { DeviceRepo } from '../domain/reservation-repo';
+import { createReservation, type Reservation } from '../domain/reservation';
+import type { ReservationRepo } from '../domain/reservation-repo';
 
-type CosmosDeviceDocument = {
+type CosmosReservationDocument = {
   id: string;
-  name: string;
-  description: string;
-  category: string;
-  brand: string;
-  model: string;
-  quantity: number;
-  updatedAt: string;
+  deviceId: string;
+  deviceName: string;
+  studentId: string;
+  startDate: string;
+  endDate: string;
 };
 
-export type CosmosDeviceRepoOptions = {
+export type CosmosReservationRepoOptions = {
   endpoint: string;
   databaseId: string;
   containerId: string;
   key: string;
 };
 
-export class CosmosDeviceRepo implements DeviceRepo {
+export class CosmosReservationRepo implements ReservationRepo {
   private readonly container: Container;
 
-  constructor(options: CosmosDeviceRepoOptions) {
+  constructor(options: CosmosReservationRepoOptions) {
     if (!options) {
-      throw new Error('CosmosDeviceRepo requires options');
+      throw new Error('CosmosReservationRepo requires options');
     }
 
     const { endpoint, databaseId, containerId, key } = options;
 
     if (typeof endpoint !== 'string' || endpoint.trim() === '') {
-      throw new Error('CosmosDeviceRepo requires a non-empty endpoint option');
+      throw new Error(
+        'CosmosReservationRepo requires a non-empty endpoint option',
+      );
     }
 
     if (typeof databaseId !== 'string' || databaseId.trim() === '') {
       throw new Error(
-        'CosmosDeviceRepo requires a non-empty databaseId option',
+        'CosmosReservationRepo requires a non-empty databaseId option',
       );
     }
 
     if (typeof containerId !== 'string' || containerId.trim() === '') {
       throw new Error(
-        'CosmosDeviceRepo requires a non-empty containerId option',
+        'CosmosReservationRepo requires a non-empty containerId option',
       );
     }
 
     if (typeof key !== 'string' || key.trim() === '') {
-      throw new Error('CosmosDeviceRepo requires a non-empty key option');
+      throw new Error('CosmosReservationRepo requires a non-empty key option');
     }
 
     const cosmosClient = new CosmosClient({ endpoint, key });
@@ -57,11 +57,11 @@ export class CosmosDeviceRepo implements DeviceRepo {
 
   // This container uses /id: point operations need the id as the partition value.
   // Other partition designs must supply their actual partition value.
-  async getById(id: string): Promise<Device | null> {
+  async getById(id: string): Promise<Reservation | null> {
     try {
       const { resource } = await this.container
         .item(id, id)
-        .read<CosmosDeviceDocument>();
+        .read<CosmosReservationDocument>();
 
       if (!resource) {
         return null;
@@ -73,29 +73,29 @@ export class CosmosDeviceRepo implements DeviceRepo {
         return null;
       }
 
-      throw this.wrapError('Unable to get device', error);
+      throw this.wrapError('Unable to get reservation', error);
     }
   }
 
-  async list(): Promise<Device[]> {
+  async list(): Promise<Reservation[]> {
     try {
       // Fetch all results into memory for this small demo; larger datasets need pagination.
       const { resources } = await this.container.items
-        .readAll<CosmosDeviceDocument>()
+        .readAll<CosmosReservationDocument>()
         .fetchAll();
 
       return (resources ?? []).map((resource) => this.mapToDomain(resource));
     } catch (error) {
-      throw this.wrapError('Unable to list devices', error);
+      throw this.wrapError('Unable to list reservations', error);
     }
   }
 
-  async save(device: Device): Promise<Device> {
-    const document = this.mapToDocument(device);
+  async save(reservation: Reservation): Promise<Reservation> {
+    const document = this.mapToDocument(reservation);
 
     try {
       const { resource } =
-        await this.container.items.upsert<CosmosDeviceDocument>(document);
+        await this.container.items.upsert<CosmosReservationDocument>(document);
 
       if (!resource) {
         throw new Error('No resource returned from Cosmos DB upsert');
@@ -103,7 +103,7 @@ export class CosmosDeviceRepo implements DeviceRepo {
 
       return this.mapToDomain(resource);
     } catch (error) {
-      throw this.wrapError('Unable to save device', error);
+      throw this.wrapError('Unable to save reservation', error);
     }
   }
 
@@ -115,39 +115,38 @@ export class CosmosDeviceRepo implements DeviceRepo {
         return;
       }
 
-      throw this.wrapError('Unable to delete device', error);
+      throw this.wrapError('Unable to delete reservation', error);
     }
   }
 
-  private mapToDomain(document: CosmosDeviceDocument): Device {
-    return createDevice({
+  private mapToDomain(document: CosmosReservationDocument): Reservation {
+    return createReservation({
       id: document.id,
-      name: document.name,
-      description: document.description,
-      category: document.category,
-      brand: document.brand,
-      model: document.model,
-      quantity: document.quantity,
-      updatedAt: new Date(document.updatedAt),
+      deviceId: document.deviceId,
+      deviceName: document.deviceName,
+      studentId: document.studentId,
+      startDate: new Date(document.startDate),
+      endDate: new Date(document.endDate),
     });
   }
 
-  private mapToDocument(device: Device): CosmosDeviceDocument {
-    if (!(device.updatedAt instanceof Date)) {
+  private mapToDocument(reservation: Reservation): CosmosReservationDocument {
+    if (
+      !(reservation.startDate instanceof Date) ||
+      !(reservation.endDate instanceof Date)
+    ) {
       throw new Error(
-        'Device.updatedAt must be a Date instance before persisting',
+        'Reservation dates must be Date instances before persisting',
       );
     }
 
     return {
-      id: device.id,
-      name: device.name,
-      description: device.description,
-      category: device.category,
-      brand: device.brand,
-      model: device.model,
-      quantity: device.quantity,
-      updatedAt: device.updatedAt.toISOString(),
+      id: reservation.id,
+      deviceId: reservation.deviceId,
+      deviceName: reservation.deviceName,
+      studentId: reservation.studentId,
+      startDate: reservation.startDate.toISOString(),
+      endDate: reservation.endDate.toISOString(),
     };
   }
 

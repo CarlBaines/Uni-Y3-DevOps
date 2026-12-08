@@ -1,28 +1,28 @@
-import { Device } from './reservation';
+import type { Reservation } from './reservation';
 
 /**
- * Repository contract for the device example.
+ * Repository contract for reservations.
  * Implementations reject promises on storage, authentication or network failures.
  * The operations provide no concurrency protection.
  */
-export interface DeviceRepo {
+export interface ReservationRepo {
   /**
-   * Fetch a device by id. Returns null if not found.
+   * Fetch a reservation by id. Returns null if not found.
    */
-  getById(id: string): Promise<Device | null>;
+  getById(id: string): Promise<Reservation | null>;
 
   /**
-   * List all devices. Returns an empty array when none exist.
+   * List all reservations. Returns an empty array when none exist.
    */
-  list(): Promise<Device[]>;
+  list(): Promise<Reservation[]>;
 
   /**
-   * Create or replace a device by id (upsert). Returns the saved device.
+   * Create or replace a reservation by id (upsert). Returns the saved reservation.
    */
-  save(device: Device): Promise<Device>;
+  save(reservation: Reservation): Promise<Reservation>;
 
   /**
-   * Remove a device by id. No-op if the device does not exist.
+   * Remove a reservation by id. No-op if the reservation does not exist.
    */
   delete(id: string): Promise<void>;
 }

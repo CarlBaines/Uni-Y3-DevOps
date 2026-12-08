@@ -1,38 +1,27 @@
-import { listDevices } from '../src/app/list-reservations';
-import { createDevice } from '../src/domain/reservation';
-import type { DeviceRepo } from '../src/domain/reservation-repo';
-import { FakeDeviceRepo } from '../src/infra/fake-reservation-repo';
+import { listReservations } from '../src/app/list-reservations';
+import type { ReservationRepo } from '../src/domain/reservation-repo';
+import { FakeReservationRepo } from '../src/infra/fake-reservation-repo';
+import { testReservations } from './test-reservations';
 
 async function main(): Promise<void> {
   const mode = process.argv[2];
   if (process.argv.length !== 3 || (mode !== 'fake' && mode !== 'cosmos')) {
-    throw new Error('Usage: npm run demo:list -- fake|cosmos');
+    throw new Error('Usage: npm run demo:reservations -- fake|cosmos');
   }
 
-  let deviceRepo: DeviceRepo;
+  let reservationRepo: ReservationRepo;
   if (mode === 'fake') {
-    deviceRepo = new FakeDeviceRepo([
-      createDevice({
-        id: 'demo-device-1',
-        name: 'Example device',
-        description: 'A deterministic device for the fake repository demo.',
-        category: 'Laptop',
-        brand: 'Example',
-        model: 'Model 1',
-        quantity: 1,
-        updatedAt: new Date('2026-01-01T00:00:00.000Z'),
-      }),
-    ]);
-    console.log('Adapter: FakeDeviceRepo');
+    reservationRepo = new FakeReservationRepo(testReservations);
+    console.log('Adapter: FakeReservationRepo');
   } else {
     // Load Cosmos composition only when requested; fake mode needs no Azure settings.
-    const { getDeviceRepo } =
+    const { getReservationRepo } =
       await import('../src/config/composition-root.js');
-    deviceRepo = getDeviceRepo();
-    console.log('Adapter: CosmosDeviceRepo');
+    reservationRepo = getReservationRepo();
+    console.log('Adapter: CosmosReservationRepo');
   }
 
-  const result = await listDevices({ deviceRepo });
+  const result = await listReservations({ reservationRepo });
   console.log(JSON.stringify(result, null, 2));
 
   if (!result.success) {

@@ -1,8 +1,8 @@
 // The composition root connects concrete infrastructure adapters to application
 // use cases, keeping configuration and construction out of business logic.
-import { ListDevicesDeps } from '../app/list-reservations';
-import { DeviceRepo } from '../domain/reservation-repo';
-import { CosmosDeviceRepo } from '../infra/cosmos-reservation-repo';
+import type { ListReservationsDeps } from '../app/list-reservations';
+import type { ReservationRepo } from '../domain/reservation-repo';
+import { CosmosReservationRepo } from '../infra/cosmos-reservation-repo';
 
 // Cosmos account endpoint, database and container names. The container uses /id.
 const COSMOS_OPTIONS = {
@@ -18,10 +18,10 @@ export const getCosmosTarget = () => ({
   containerId: COSMOS_OPTIONS.containerId,
 });
 
-let cachedDeviceRepo: DeviceRepo | null = null;
+let cachedReservationRepo: ReservationRepo | null = null;
 
-export const getDeviceRepo = (): DeviceRepo => {
-  if (!cachedDeviceRepo) {
+export const getReservationRepo = (): ReservationRepo => {
+  if (!cachedReservationRepo) {
     const key = process.env.COSMOS_KEY;
     if (!key || key.trim() === '') {
       throw new Error(
@@ -29,13 +29,16 @@ export const getDeviceRepo = (): DeviceRepo => {
       );
     }
 
-    cachedDeviceRepo = new CosmosDeviceRepo({ ...COSMOS_OPTIONS, key });
+    cachedReservationRepo = new CosmosReservationRepo({
+      ...COSMOS_OPTIONS,
+      key,
+    });
   }
-  return cachedDeviceRepo;
+  return cachedReservationRepo;
 };
 
-export const createListDevicesDeps = (): ListDevicesDeps => ({
-  deviceRepo: getDeviceRepo(),
+export const createListReservationsDeps = (): ListReservationsDeps => ({
+  reservationRepo: getReservationRepo(),
 });
 
 // const ciFailure: number = 'deliberate build failure for CI testing';

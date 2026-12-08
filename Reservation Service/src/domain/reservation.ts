@@ -1,101 +1,105 @@
-export type Device = {
+export type Reservation = {
   id: string;
-  name: string;
-  description: string;
-  category: string;
-  brand: string;
-  model: string;
-  quantity: number;
-  updatedAt: Date;
+  deviceId: string;
+  deviceName: string;
+  studentId: string;
+  startDate: Date;
+  // Standard loan duration is two days
+  endDate: Date;
 };
 
-export type CreateDeviceParams = {
+export type CreateReservationParams = {
   id: string;
-  name: string;
-  description: string;
-  category: string;
-  brand: string;
-  model: string;
-  quantity: number;
-  updatedAt: Date;
+  deviceId: string;
+  deviceName: string;
+  studentId: string;
+  startDate: Date;
+  endDate?: Date;
 };
 
-export class DeviceError extends Error {
+export class ReservationError extends Error {
   constructor(
     public field: string,
     message: string,
   ) {
     super(message);
-    this.name = 'DeviceError';
+    this.name = 'ReservationError';
   }
 }
 
-const validateDevice = (params: CreateDeviceParams): void => {
+const validateReservation = (params: CreateReservationParams): void => {
   if (!params.id || typeof params.id !== 'string' || params.id.trim() === '') {
-    throw new DeviceError('id', 'Device id must be a non-empty string.');
-  }
-  if (
-    !params.name ||
-    typeof params.name !== 'string' ||
-    params.name.trim() === ''
-  ) {
-    throw new DeviceError('name', 'Device name must be a non-empty string.');
-  }
-  if (
-    !params.description ||
-    typeof params.description !== 'string' ||
-    params.description.trim() === ''
-  ) {
-    throw new DeviceError(
-      'description',
-      'Device description must be a non-empty string.',
+    throw new ReservationError(
+      'id',
+      'Reservation id must be a non-empty string.',
     );
   }
   if (
-    !params.category ||
-    typeof params.category !== 'string' ||
-    params.category.trim() === ''
+    !params.deviceId ||
+    typeof params.deviceId !== 'string' ||
+    params.deviceId.trim() === ''
   ) {
-    throw new DeviceError('category', 'Device category must be a non-empty string.');
-  }
-  if (!params.brand || typeof params.brand !== 'string' || params.brand.trim() === '') {
-    throw new DeviceError('brand', 'Device brand must be a non-empty string.');
-  }
-  if (!params.model || typeof params.model !== 'string' || params.model.trim() === '') {
-    throw new DeviceError('model', 'Device model must be a non-empty string.');
-  }
-  if (
-    typeof params.quantity !== 'number' ||
-    params.quantity < 0 ||
-    !Number.isInteger(params.quantity)
-  ) {
-    throw new DeviceError(
-      'quantity',
-      'Device quantity must be a non-negative integer.',
+    throw new ReservationError(
+      'deviceId',
+      'Device id must be a non-empty string.',
     );
   }
   if (
-    !(params.updatedAt instanceof Date) ||
-    isNaN(params.updatedAt.getTime())
+    !params.deviceName ||
+    typeof params.deviceName !== 'string' ||
+    params.deviceName.trim() === ''
   ) {
-    throw new DeviceError(
-      'updatedAt',
-      'Device updatedAt must be a valid Date object.',
+    throw new ReservationError(
+      'deviceName',
+      'Device name must be a non-empty string.',
+    );
+  }
+  if (
+    !params.studentId ||
+    typeof params.studentId !== 'string' ||
+    params.studentId.trim() === ''
+  ) {
+    throw new ReservationError(
+      'studentId',
+      'Student id must be a non-empty string.',
+    );
+  }
+  if (
+    !(params.startDate instanceof Date) ||
+    isNaN(params.startDate.getTime())
+  ) {
+    throw new ReservationError(
+      'startDate',
+      'Reservation startDate must be a valid Date object.',
+    );
+  }
+  if (
+    params.endDate !== undefined &&
+    (!(params.endDate instanceof Date) || isNaN(params.endDate.getTime()))
+  ) {
+    throw new ReservationError(
+      'endDate',
+      'Reservation endDate must be a valid Date object.',
     );
   }
 };
 
-export const createDevice = (params: CreateDeviceParams): Device => {
-  validateDevice(params);
+export const createReservation = (
+  params: CreateReservationParams,
+): Reservation => {
+  validateReservation(params);
+
+  const endDate = params.endDate ?? new Date(params.startDate);
+  if (params.endDate === undefined) {
+    endDate.setDate(endDate.getDate() + 2);
+  }
 
   return {
     id: params.id,
-    name: params.name,
-    description: params.description,
-    category: params.category,
-    brand: params.brand,
-    model: params.model,
-    quantity: params.quantity,
-    updatedAt: params.updatedAt,
+    deviceId: params.deviceId,
+    deviceName: params.deviceName,
+    studentId: params.studentId,
+    startDate: params.startDate,
+    endDate,
   };
 };

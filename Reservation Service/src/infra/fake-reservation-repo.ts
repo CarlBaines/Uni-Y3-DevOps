@@ -1,37 +1,40 @@
-import { Device } from '../domain/reservation';
-import { DeviceRepo } from '../domain/reservation-repo';
+import type { Reservation } from '../domain/reservation';
+import type { ReservationRepo } from '../domain/reservation-repo';
 
-// Deep copy a device, including the updatedAt date, so callers cannot mutate
+// Copy the dates so callers cannot mutate
 // the in-memory repository's stored values.
-const cloneDevice = (device: Device): Device => ({
-  ...device,
-  updatedAt: new Date(device.updatedAt.getTime()),
+const cloneReservation = (reservation: Reservation): Reservation => ({
+  ...reservation,
+  startDate: new Date(reservation.startDate.getTime()),
+  endDate: new Date(reservation.endDate.getTime()),
 });
 
 /**
- * Fake in-memory implementation of DeviceRepo for tests and local dev.
+ * Fake in-memory implementation of ReservationRepo for tests and local dev.
  * Not safe for concurrency across processes — intended as a fake.
  */
-export class FakeDeviceRepo implements DeviceRepo {
-  private store: Map<string, Device> = new Map();
+export class FakeReservationRepo implements ReservationRepo {
+  private store: Map<string, Reservation> = new Map();
 
-  constructor(initial: Device[] = []) {
-    for (const device of initial) this.store.set(device.id, cloneDevice(device));
+  constructor(initial: Reservation[] = []) {
+    for (const reservation of initial) {
+      this.store.set(reservation.id, cloneReservation(reservation));
+    }
   }
 
-  async getById(id: string): Promise<Device | null> {
+  async getById(id: string): Promise<Reservation | null> {
     const found = this.store.get(id) ?? null;
-    return found ? cloneDevice(found) : null;
+    return found ? cloneReservation(found) : null;
   }
 
-  async list(): Promise<Device[]> {
-    return Array.from(this.store.values()).map(cloneDevice);
+  async list(): Promise<Reservation[]> {
+    return Array.from(this.store.values()).map(cloneReservation);
   }
 
-  async save(device: Device): Promise<Device> {
-    const toStore = cloneDevice(device);
+  async save(reservation: Reservation): Promise<Reservation> {
+    const toStore = cloneReservation(reservation);
     this.store.set(toStore.id, toStore);
-    return cloneDevice(toStore);
+    return cloneReservation(toStore);
   }
 
   async delete(id: string): Promise<void> {

@@ -1,34 +1,25 @@
-import { createDevice, type Device } from '../src/domain/reservation';
+import { createReservation, type Reservation } from '../src/domain/reservation';
 
-export const testDevices: Device[] = [
-  createDevice({
-    id: 'device-001',
-    name: 'Laptop Deluxe',
-    description: 'Our flagship laptop with polished edges and premium finish.',
-    category: 'Laptop',
-    brand: 'Apple',
-    model: 'Deluxe',
-    quantity: 10,
-    updatedAt: new Date('2024-01-05T12:00:00Z'),
+export const testReservations: Reservation[] = [
+  createReservation({
+    id: 'reservation-001',
+    deviceId: 'device-001',
+    deviceName: 'Test Laptop Deluxe',
+    studentId: 'student-001',
+    startDate: new Date('2026-01-05T12:00:00.000Z'),
   }),
-  createDevice({
-    id: 'device-002',
-    name: 'Laptop Mini',
-    description: 'Compact laptop perfect for on-the-go work.',
-    category: 'Laptop',
-    brand: 'Dell',
-    model: 'Mini',
-    quantity: 5,
-    updatedAt: new Date('2024-02-12T08:30:00Z'),
+  createReservation({
+    id: 'reservation-002',
+    deviceId: 'device-002',
+    deviceName: 'Test Tablet',
+    studentId: 'student-002',
+    startDate: new Date('2026-01-06T08:30:00.000Z'),
   }),
-  createDevice({
-    id: 'device-003',
-    name: 'Laptop Pro',
-    description: 'Professional laptop for demanding development work.',
-    category: 'Laptop',
-    brand: 'Acer',
-    model: 'Pro',
-    quantity: 3,
-    updatedAt: new Date('2024-03-20T16:45:00Z'),
+  createReservation({
+    id: 'reservation-003',
+    deviceId: 'device-003',
+    deviceName: 'Test Phone',
+    studentId: 'student-003',
+    startDate: new Date('2026-01-07T16:45:00.000Z'),
   }),
 ];

@@ -1,31 +1,32 @@
-import { Device } from '../domain/reservation';
-import { DeviceRepo } from '../domain/reservation-repo';
+import type { Reservation } from '../domain/reservation';
+import type { ReservationRepo } from '../domain/reservation-repo';
 
-export type ListDevicesDeps = {
-  deviceRepo: DeviceRepo;
+export type ListReservationsDeps = {
+  reservationRepo: ReservationRepo;
 };
 
-export type ListDevicesResult =
-  | { success: true; data: Device[] }
+export type ListReservationsResult =
+  | { success: true; data: Reservation[] }
   | { success: false; error: string };
 
 /**
- * Create a use-case for listing devices.
+ * Create a use-case for listing reservations.
  * Usage:
- *   const result = await listDevices({ deviceRepo });
+ *   const result = await listReservations({ reservationRepo });
  */
-export async function listDevices(
-  deps: ListDevicesDeps,
-): Promise<ListDevicesResult> {
-  const { deviceRepo } = deps;
+export async function listReservations(
+  deps: ListReservationsDeps,
+): Promise<ListReservationsResult> {
+  const { reservationRepo } = deps;
 
   try {
-    const devices = await deviceRepo.list();
-    return { success: true, data: devices };
+    const reservations = await reservationRepo.list();
+    return { success: true, data: reservations };
   } catch (error: unknown) {
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to list devices',
+      error:
+        error instanceof Error ? error.message : 'Failed to list reservations',
     };
   }
 }

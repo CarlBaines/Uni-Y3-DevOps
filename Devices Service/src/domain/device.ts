@@ -7,6 +7,7 @@ export type Device = {
   model: string;
   quantity: number;
   updatedAt: Date;
+  // waitlistedUsers?: string[]; // Optional property for waitlisted users
 };
 
 export type CreateDeviceParams = {
@@ -18,6 +19,7 @@ export type CreateDeviceParams = {
   model: string;
   quantity: number;
   updatedAt: Date;
+  // waitlistedUsers?: string[]; // Optional property for waitlisted users
 };
 
 export class DeviceError extends Error {
@@ -94,6 +96,17 @@ const validateDevice = (params: CreateDeviceParams): void => {
       'Device updatedAt must be a valid Date object.',
     );
   }
+  if (
+    // Check if waitlistedUsers is provided and is an array of strings
+    params.waitlistedUsers !== undefined &&
+    (!Array.isArray(params.waitlistedUsers) ||
+      !params.waitlistedUsers.every((userId) => typeof userId === 'string'))
+  ) {
+    throw new DeviceError(
+      'waitlistedUsers',
+      'Device waitlistedUsers must be an array of strings.',
+    );
+  }
 };
 
 export const createDevice = (params: CreateDeviceParams): Device => {
@@ -108,5 +121,6 @@ export const createDevice = (params: CreateDeviceParams): Device => {
     model: params.model,
     quantity: params.quantity,
     updatedAt: params.updatedAt,
+    waitlistedUsers: params.waitlistedUsers,
   };
 };

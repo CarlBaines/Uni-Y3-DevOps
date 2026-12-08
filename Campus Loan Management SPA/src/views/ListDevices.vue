@@ -21,11 +21,18 @@ onMounted(() => {
       <button @click="fetchDevices" :disabled="loading">
         {{ loading ? 'Refreshing…' : 'Refresh' }}
       </button>
+      <!-- <button @click="reserveDevices" disabled="loading">
+        {{ loading ? 'Reserving…' : 'Reserve' }}
+      </button> -->
     </header>
 
     <div v-if="loading" class="state">Loading devices…</div>
-    <div v-else-if="error" class="state state--error" role="alert">{{ error }}</div>
-    <p v-else-if="devices.length === 0" class="state">No devices are currently available.</p>
+    <div v-else-if="error" class="state state--error" role="alert">
+      {{ error }}
+    </div>
+    <p v-else-if="devices.length === 0" class="state">
+      No devices are currently available.
+    </p>
     <ul v-else class="grid" role="list">
       <li v-for="device in devices" :key="device.id">
         <DeviceCard :device="device" />
