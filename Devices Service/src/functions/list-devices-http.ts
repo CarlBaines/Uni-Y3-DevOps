@@ -1,10 +1,15 @@
-import { app, HttpRequest, HttpResponseInit, InvocationContext } from '@azure/functions';
+import {
+  app,
+  HttpRequest,
+  HttpResponseInit,
+  InvocationContext,
+} from '@azure/functions';
 import { listDevices } from '../app/list-devices';
 import { createListDevicesDeps } from '../config/composition-root';
 
 const listDevicesHandler = async (
   _request: HttpRequest,
-  context: InvocationContext
+  context: InvocationContext,
 ): Promise<HttpResponseInit> => {
   const failureResponse: HttpResponseInit = {
     status: 500,
@@ -35,9 +40,14 @@ const listDevicesHandler = async (
     // Log only the stage and error category, never SDK objects or configuration.
     context.error('Failed to list devices', {
       stage,
-      errorType: error instanceof TypeError ? 'TypeError'
-        : error instanceof RangeError ? 'RangeError'
-        : error instanceof Error ? 'Error' : typeof error,
+      errorType:
+        error instanceof TypeError
+          ? 'TypeError'
+          : error instanceof RangeError
+            ? 'RangeError'
+            : error instanceof Error
+              ? 'Error'
+              : typeof error,
     });
     return failureResponse;
   }
