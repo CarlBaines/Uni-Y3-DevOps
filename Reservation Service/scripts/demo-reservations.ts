@@ -1,7 +1,7 @@
 import { listReservations } from '../src/app/list-reservations';
 import type { ReservationRepo } from '../src/domain/reservation-repo';
 import { FakeReservationRepo } from '../src/infra/fake-reservation-repo';
-import { testReservations } from './test-reservations';
+import { testReservations } from './reservation-fixtures';
 
 async function main(): Promise<void> {
   const mode = process.argv[2];

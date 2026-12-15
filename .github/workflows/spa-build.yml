@@ -66,6 +66,12 @@ jobs:
             : "${VITE_DEVICES_BASE_URL:?Set the VITE_DEVICES_BASE_URL repository variable to the Test API base URL.}"
             : "${AZURE_STORAGE_CONNECTION_STRING:?Set the AZURE_STORAGE_CONNECTION_STRING repository secret.}"
 
+            az storage blob service-properties update \
+              --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
+              --static-website \
+              --index-document index.html \
+              --404-document index.html
+
             az storage blob upload-batch \
               --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
               --destination '$web' \

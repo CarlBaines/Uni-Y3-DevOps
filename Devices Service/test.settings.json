@@ -2,7 +2,7 @@
   "IsEncrypted": false,
   "Values": {
     "FUNCTIONS_WORKER_RUNTIME": "node",
-    "COSMOS_ENDPOINT": "https://devices-test-cb06-cosmos.documents.azure.com:443/",
+    "COSMOS_ENDPOINT": "https://campusloanmanager-cb06-cosmos.documents.azure.com:443/",
     "COSMOS_DATABASE_ID": "devices-test-db",
     "COSMOS_CONTAINER_ID": "devices"
   }

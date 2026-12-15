@@ -14,7 +14,7 @@ param storageAccountName string
 param hostingPlanName string
 
 @description('Name of the existing Cosmos DB account used by the Test environment. This template does not modify that account.')
-param cosmosAccountName string = 'devices-test-cb06-cosmos'
+param cosmosAccountName string = 'campusloanmanager-cb06-cosmos'
 
 @description('Resource group containing the existing Cosmos DB account.')
 param cosmosResourceGroupName string = resourceGroup().name

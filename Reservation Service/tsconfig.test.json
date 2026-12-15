@@ -3,6 +3,6 @@
   "compilerOptions": {
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "vitest*.mts"],
+  "include": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.test.ts", "vitest*.mts"],
   "exclude": ["node_modules", "dist", "coverage"]
 }

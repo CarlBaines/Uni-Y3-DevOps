@@ -1,8 +1,37 @@
 // The composition root connects concrete infrastructure adapters to application
 // use cases, keeping configuration and construction out of business logic.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { ListDevicesDeps } from '../app/list-devices';
 import { DeviceRepo } from '../domain/device-repo';
 import { CosmosDeviceRepo } from '../infra/cosmos-device-repo';
+
+const loadLocalSettings = (): void => {
+  const settingsPath = resolve(process.cwd(), 'local.settings.json');
+  if (!existsSync(settingsPath)) {
+    return;
+  }
+
+  try {
+    const settings = JSON.parse(readFileSync(settingsPath, 'utf8')) as {
+      Values?: Record<string, unknown>;
+    };
+
+    for (const [name, value] of Object.entries(settings.Values ?? {})) {
+      if (
+        (process.env[name] === undefined || process.env[name]?.trim() === '') &&
+        typeof value === 'string'
+      ) {
+        process.env[name] = value;
+      }
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Unable to load local.settings.json: ${message}`);
+  }
+};
+
+loadLocalSettings();
 
 // Cosmos account endpoint, database and container names. The container uses /id.
 const COSMOS_OPTIONS = {

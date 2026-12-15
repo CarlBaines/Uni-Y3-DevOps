@@ -38,6 +38,31 @@ npm run preview
 npm run demo:domain
 ```
 
+## Azure static website
+
+Deploy the storage account and static website configuration from the repository root:
+
+```sh
+az deployment group create \
+  --resource-group YOUR_RESOURCE_GROUP \
+  --template-file "Campus Loan Management SPA/iac/main.bicep" \
+  --parameters storageAccountName=YOUR_UNIQUE_STORAGE_ACCOUNT_NAME
+```
+
+The deployment outputs the storage account name. Configure the `VITE_DEVICES_BASE_URL`
+GitHub repository variable with the deployed Devices Service API URL (including `/api`),
+and the `AZURE_STORAGE_CONNECTION_STRING` repository secret with the storage account
+connection string. On deployment, the workflow enables static website hosting and uploads
+`dist/` to the `$web` container. After its first deployment, get the website URL with:
+
+```sh
+az storage account show \
+  --name YOUR_STORAGE_ACCOUNT_NAME \
+  --resource-group YOUR_RESOURCE_GROUP \
+  --query primaryEndpoints.web \
+  --output tsv
+```
+
 The Devices Service returns a JSON array from `GET /api/devices`. Each record
 contains `id`, `name`, `description`, `category`, `brand`, `model`, `quantity` and
 `updatedAt`.

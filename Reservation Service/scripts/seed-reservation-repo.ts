@@ -2,7 +2,7 @@ import {
   getCosmosTarget,
   getReservationRepo,
 } from '../src/config/composition-root';
-import { testReservations } from './test-reservations';
+import { testReservations } from './reservation-fixtures';
 
 async function main(): Promise<void> {
   const repo = getReservationRepo();

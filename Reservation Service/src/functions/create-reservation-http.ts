@@ -16,7 +16,7 @@ const createReservationHandler = async (
     const devicesBaseUrl = process.env.DEVICES_BASE_URL;
     const endpoint = process.env.COSMOS_ENDPOINT;
     const key = process.env.COSMOS_KEY;
-    const databaseId = process.env.COSMOS_DATABASE_ID ?? 'reservations-db';
+    const databaseId = process.env.COSMOS_DATABASE_ID ?? 'reservations-test-db';
     const containerId = process.env.COSMOS_CONTAINER_ID ?? 'reservations';
 
     if (!devicesBaseUrl || !endpoint || !key) {
