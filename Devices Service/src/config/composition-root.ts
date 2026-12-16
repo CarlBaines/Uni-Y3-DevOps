@@ -2,9 +2,14 @@
 // use cases, keeping configuration and construction out of business logic.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ListDevicesDeps } from '../app/list-devices';
-import { DeviceRepo } from '../domain/device-repo';
+import type { ListDevicesDeps } from '../app/list-devices';
+import type { AuthContext } from '../app/auth-context';
+import type { DeviceRepo } from '../domain/device-repo';
 import { CosmosDeviceRepo } from '../infra/cosmos-device-repo';
+import {
+  OAuth2Validator,
+  TokenVerificationUnavailableError,
+} from '../infra/oauth2-validator';
 
 const loadLocalSettings = (): void => {
   const settingsPath = resolve(process.cwd(), 'local.settings.json');
@@ -33,11 +38,16 @@ const loadLocalSettings = (): void => {
 
 loadLocalSettings();
 
-// Cosmos account endpoint, database and container names. The container uses /id.
+// The Cosmos container uses /id.
 const COSMOS_OPTIONS = {
   endpoint: process.env.COSMOS_ENDPOINT || '',
   databaseId: process.env.COSMOS_DATABASE_ID || '',
   containerId: process.env.COSMOS_CONTAINER_ID || '',
+};
+
+const AUTH0_OPTIONS = {
+  issuer: process.env.AUTH0_ISSUER || '',
+  audience: process.env.AUTH0_AUDIENCE || '',
 };
 
 // Return only non-secret target values for command-line summaries.
@@ -48,6 +58,40 @@ export const getCosmosTarget = () => ({
 });
 
 let cachedDeviceRepo: DeviceRepo | null = null;
+let cachedOAuth2Validator: OAuth2Validator | null = null;
+
+const getOAuth2Validator = (): OAuth2Validator => {
+  if (!cachedOAuth2Validator) {
+    const { issuer, audience } = AUTH0_OPTIONS;
+    if (!issuer.trim() || !audience.trim()) {
+      throw new TokenVerificationUnavailableError(
+        'AUTH0_ISSUER and AUTH0_AUDIENCE must be configured.',
+      );
+    }
+
+    let issuerUrl: URL;
+    try {
+      issuerUrl = new URL(issuer);
+    } catch {
+      throw new TokenVerificationUnavailableError(
+        'AUTH0_ISSUER must be a valid HTTPS URL.',
+      );
+    }
+
+    if (issuerUrl.protocol !== 'https:') {
+      throw new TokenVerificationUnavailableError(
+        'AUTH0_ISSUER must use HTTPS.',
+      );
+    }
+
+    cachedOAuth2Validator = new OAuth2Validator({
+      issuer,
+      audience,
+      jwksUri: new URL('.well-known/jwks.json', issuerUrl).toString(),
+    });
+  }
+  return cachedOAuth2Validator;
+};
 
 export const getDeviceRepo = (): DeviceRepo => {
   if (!cachedDeviceRepo) {
@@ -63,8 +107,17 @@ export const getDeviceRepo = (): DeviceRepo => {
   return cachedDeviceRepo;
 };
 
-export const createListDevicesDeps = (): ListDevicesDeps => ({
-  deviceRepo: getDeviceRepo(),
-});
+export const createListDevicesDeps = async (
+  token: string | null,
+): Promise<ListDevicesDeps> => {
+  const authContext: AuthContext = token
+    ? await getOAuth2Validator().validate(token)
+    : { authenticated: false, scopes: [] };
+
+  return {
+    deviceRepo: getDeviceRepo(),
+    authContext,
+  };
+};
 
 // const ciFailure: number = 'deliberate build failure for CI testing';

@@ -4,52 +4,68 @@ import {
   HttpResponseInit,
   InvocationContext,
 } from '@azure/functions';
+import { parseBearerToken } from '../infra/parse-bearer-token';
 import { listDevices } from '../app/list-devices';
 import { createListDevicesDeps } from '../config/composition-root';
+import {
+  InvalidAccessTokenError,
+  TokenVerificationUnavailableError,
+} from '../infra/oauth2-validator';
 
 const listDevicesHandler = async (
-  _request: HttpRequest,
+  request: HttpRequest,
   context: InvocationContext,
 ): Promise<HttpResponseInit> => {
-  const failureResponse: HttpResponseInit = {
-    status: 500,
-    jsonBody: { success: false, message: 'Failed to list devices' },
-  };
-  let stage = 'dependency construction';
-
   try {
-    const deps = createListDevicesDeps();
-    stage = 'use-case execution';
+    const token = parseBearerToken(request.headers.get('authorization'));
+    const deps = await createListDevicesDeps(token);
     const result = await listDevices(deps);
 
     if (!result.success) {
-      // Keep internal error messages out of the public response and logs.
-      context.error('Failed to list devices', { stage });
-      return failureResponse;
+      return {
+        status: 403,
+        jsonBody: { success: false, message: result.error },
+      };
     }
 
-    stage = 'response serialisation';
     return {
       status: 200,
       jsonBody: result.data.map((device) => ({
-        ...device,
+        id: device.id,
+        name: device.name,
+        description: device.description,
+        category: device.category,
+        brand: device.brand,
+        model: device.model,
+        quantity: device.quantity,
         updatedAt: device.updatedAt.toISOString(),
       })),
     };
-  } catch (error: unknown) {
-    // Log only the stage and error category, never SDK objects or configuration.
+  } catch (error) {
+    if (error instanceof InvalidAccessTokenError) {
+      return {
+        status: 401,
+        headers: { 'WWW-Authenticate': 'Bearer error="invalid_token"' },
+        jsonBody: {
+          success: false,
+          message: 'Invalid or expired bearer token',
+        },
+      };
+    }
+    const unavailable = error instanceof TokenVerificationUnavailableError;
     context.error('Failed to list devices', {
-      stage,
       errorType:
-        error instanceof TypeError
-          ? 'TypeError'
-          : error instanceof RangeError
-            ? 'RangeError'
-            : error instanceof Error
-              ? 'Error'
-              : typeof error,
+        error instanceof Error ? error.constructor.name : typeof error,
     });
-    return failureResponse;
+    return {
+      status: unavailable ? 503 : 500,
+      jsonBody: {
+        success: false,
+        message: unavailable
+          ? 'Token verification service unavailable'
+          : 'Failed to list devices',
+      },
+    };
   }
 };
 

@@ -32,7 +32,10 @@ async function main(): Promise<void> {
     console.log('Adapter: CosmosDeviceRepo');
   }
 
-  const result = await listDevices({ deviceRepo });
+  const result = await listDevices({
+    deviceRepo,
+    authContext: { authenticated: false, scopes: [] },
+  });
   console.log(JSON.stringify(result, null, 2));
 
   if (!result.success) {
