@@ -28,6 +28,14 @@ param cosmosContainerId string = 'devices'
 @description('Azure region for the Function App, hosting plan, and storage account.')
 param location string = resourceGroup().location
 
+@description('Auth0 issuer URL used to validate Devices API access tokens.')
+@minLength(1)
+param auth0Issuer string
+
+@description('Auth0 API audience used to validate Devices API access tokens.')
+@minLength(1)
+param auth0Audience string
+
 resource cosmosAccount 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' existing = {
 	name: cosmosAccountName
 	scope: resourceGroup(cosmosResourceGroupName)
@@ -114,6 +122,14 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
 				{
 					name: 'COSMOS_KEY'
 					value: cosmosAccount.listKeys().primaryMasterKey
+				}
+				{
+					name: 'AUTH0_ISSUER'
+					value: auth0Issuer
+				}
+				{
+					name: 'AUTH0_AUDIENCE'
+					value: auth0Audience
 				}
 			]
 		}

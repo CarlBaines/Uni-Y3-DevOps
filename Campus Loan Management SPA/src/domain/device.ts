@@ -5,7 +5,7 @@ export type Device = {
   readonly category: string;
   readonly brand: string;
   readonly model: string;
-  readonly quantity: number;
+  readonly quantity: number | null;
   readonly updatedAt: Date;
 };
 
@@ -32,13 +32,20 @@ export function createDevice(input: {
     input.brand.trim() === '' ||
     typeof input.model !== 'string' ||
     input.model.trim() === '' ||
-    typeof input.quantity !== 'number' ||
-    !Number.isSafeInteger(input.quantity) ||
-    input.quantity < 0 ||
+    !isValidQuantity(input.quantity) ||
     !(input.updatedAt instanceof Date) ||
     !Number.isFinite(input.updatedAt.getTime())
   ) {
     throw new Error('Devices API returned invalid device fields');
+  }
+
+  function isValidQuantity(value: unknown): value is number | null {
+    return (
+      value === null ||
+      (typeof value === 'number' &&
+        Number.isSafeInteger(value) &&
+        value >= 0)
+    );
   }
 
   return {

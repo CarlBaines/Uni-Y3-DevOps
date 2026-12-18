@@ -7,6 +7,12 @@ const cloneReservation = (reservation: Reservation): Reservation => ({
   ...reservation,
   startDate: new Date(reservation.startDate.getTime()),
   endDate: new Date(reservation.endDate.getTime()),
+  collectedAt: reservation.collectedAt
+    ? new Date(reservation.collectedAt.getTime())
+    : null,
+  returnedAt: reservation.returnedAt
+    ? new Date(reservation.returnedAt.getTime())
+    : null,
 });
 
 /**

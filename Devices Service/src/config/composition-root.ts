@@ -62,12 +62,16 @@ let cachedOAuth2Validator: OAuth2Validator | null = null;
 
 const getOAuth2Validator = (): OAuth2Validator => {
   if (!cachedOAuth2Validator) {
-    const { issuer, audience } = AUTH0_OPTIONS;
-    if (!issuer.trim() || !audience.trim()) {
+    const { audience } = AUTH0_OPTIONS;
+    const configuredIssuer = AUTH0_OPTIONS.issuer.trim();
+    if (!configuredIssuer || !audience.trim()) {
       throw new TokenVerificationUnavailableError(
         'AUTH0_ISSUER and AUTH0_AUDIENCE must be configured.',
       );
     }
+    const issuer = configuredIssuer.endsWith('/')
+      ? configuredIssuer
+      : `${configuredIssuer}/`;
 
     let issuerUrl: URL;
     try {

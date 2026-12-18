@@ -28,6 +28,28 @@ param cosmosContainerId string = 'reservations'
 @description('Azure region for the Function App, hosting plan, and storage account.')
 param location string = resourceGroup().location
 
+@description('Auth0 issuer URL used to validate reservation API access tokens.')
+param auth0Issuer string
+
+@description('Auth0 API audience for the reservation and Devices Service APIs.')
+param auth0Audience string
+
+@description('Namespaced custom JWT claim containing Student and Staff role names.')
+param auth0RolesClaim string
+
+@description('Auth0 machine-to-machine application client ID used to read inventory availability.')
+param auth0DevicesClientId string
+
+@description('Auth0 machine-to-machine application client secret used to read inventory availability.')
+@secure()
+param auth0DevicesClientSecret string
+
+@description('Devices API scope granted to the reservation service machine-to-machine application.')
+param devicesApiScope string = 'read:availability'
+
+@description('Base URL of the Devices Service Functions API, ending in /api.')
+param devicesBaseUrl string
+
 resource cosmosAccount 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' existing = {
 	name: cosmosAccountName
 	scope: resourceGroup(cosmosResourceGroupName)
@@ -114,6 +136,34 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
 				{
 					name: 'COSMOS_KEY'
 					value: cosmosAccount.listKeys().primaryMasterKey
+				}
+				{
+					name: 'AUTH0_ISSUER'
+					value: auth0Issuer
+				}
+				{
+					name: 'AUTH0_AUDIENCE'
+					value: auth0Audience
+				}
+				{
+					name: 'AUTH0_ROLES_CLAIM'
+					value: auth0RolesClaim
+				}
+				{
+					name: 'AUTH0_DEVICES_CLIENT_ID'
+					value: auth0DevicesClientId
+				}
+				{
+					name: 'AUTH0_DEVICES_CLIENT_SECRET'
+					value: auth0DevicesClientSecret
+				}
+				{
+					name: 'DEVICES_API_SCOPE'
+					value: devicesApiScope
+				}
+				{
+					name: 'DEVICES_BASE_URL'
+					value: devicesBaseUrl
 				}
 			]
 		}

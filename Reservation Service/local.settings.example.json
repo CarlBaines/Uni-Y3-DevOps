@@ -2,6 +2,13 @@
   "IsEncrypted": false,
   "Values": {
     "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AUTH0_ISSUER": "https://YOUR_AUTH0_DOMAIN/",
+    "AUTH0_AUDIENCE": "https://api.campusloan.cb06",
+    "AUTH0_ROLES_CLAIM": "https://YOUR_NAMESPACE/roles",
+    "AUTH0_DEVICES_CLIENT_ID": "",
+    "AUTH0_DEVICES_CLIENT_SECRET": "",
+    "DEVICES_API_SCOPE": "read:availability",
+    "DEVICES_BASE_URL": "https://YOUR_DEVICES_FUNCTION_APP.azurewebsites.net/api",
     "COSMOS_ENDPOINT": "",
     "COSMOS_DATABASE_ID": "",
     "COSMOS_CONTAINER_ID": ""

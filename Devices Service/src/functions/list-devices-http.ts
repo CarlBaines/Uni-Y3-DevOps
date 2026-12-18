@@ -52,18 +52,30 @@ const listDevicesHandler = async (
         },
       };
     }
-    const unavailable = error instanceof TokenVerificationUnavailableError;
+    if (error instanceof TokenVerificationUnavailableError) {
+      const cause = error.cause;
+      context.error('Token verification service unavailable', {
+        reason: error.message,
+        causeType:
+          cause instanceof Error ? cause.name : typeof cause,
+      });
+      return {
+        status: 503,
+        jsonBody: {
+          success: false,
+          message: 'Token verification service unavailable',
+        },
+      };
+    }
     context.error('Failed to list devices', {
       errorType:
         error instanceof Error ? error.constructor.name : typeof error,
     });
     return {
-      status: unavailable ? 503 : 500,
+      status: 500,
       jsonBody: {
         success: false,
-        message: unavailable
-          ? 'Token verification service unavailable'
-          : 'Failed to list devices',
+        message: 'Failed to list devices',
       },
     };
   }

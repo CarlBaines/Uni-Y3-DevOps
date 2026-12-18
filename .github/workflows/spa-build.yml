@@ -24,9 +24,13 @@ jobs:
       run:
         working-directory: "Campus Loan Management SPA"
     env:
-      # Sets the repository variable to the deployed test Devices API base URL, including /api/.
-      # Vite embeds this public API URL in the app at build time.
+      # Public Auth0 and API settings are embedded into the static SPA build.
+      VITE_AUTH0_DOMAIN: ${{ vars.VITE_AUTH0_DOMAIN }}
+      VITE_AUTH0_CLIENT_ID: ${{ vars.VITE_AUTH0_CLIENT_ID }}
+      VITE_AUTH0_AUDIENCE: ${{ vars.VITE_AUTH0_AUDIENCE }}
+      VITE_AUTH0_ROLES_CLAIM: ${{ vars.VITE_AUTH0_ROLES_CLAIM }}
       VITE_DEVICES_BASE_URL: ${{ vars.VITE_DEVICES_BASE_URL }}
+      VITE_RESERVATIONS_BASE_URL: ${{ vars.VITE_RESERVATIONS_BASE_URL }}
 
     steps:
       - name: Checkout
@@ -41,6 +45,15 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Validate public SPA configuration
+        run: |
+          : "${VITE_AUTH0_DOMAIN:?Set the VITE_AUTH0_DOMAIN repository variable.}"
+          : "${VITE_AUTH0_CLIENT_ID:?Set the VITE_AUTH0_CLIENT_ID repository variable.}"
+          : "${VITE_AUTH0_AUDIENCE:?Set the VITE_AUTH0_AUDIENCE repository variable.}"
+          : "${VITE_AUTH0_ROLES_CLAIM:?Set the VITE_AUTH0_ROLES_CLAIM repository variable.}"
+          : "${VITE_DEVICES_BASE_URL:?Set the VITE_DEVICES_BASE_URL repository variable.}"
+          : "${VITE_RESERVATIONS_BASE_URL:?Set the VITE_RESERVATIONS_BASE_URL repository variable.}"
 
       - name: Run typecheck on app and testing code
         run: npm run typecheck

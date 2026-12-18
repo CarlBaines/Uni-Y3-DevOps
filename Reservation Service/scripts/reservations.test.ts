@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createReservation } from '../src/domain/reservation';
+import {
+  createReservation,
+  markReservationCollected,
+  markReservationReturned,
+} from '../src/domain/reservation';
 import type { CreateReservationParams } from '../src/domain/reservation';
 import { testReservations } from './reservation-fixtures';
 
@@ -11,6 +15,37 @@ describe('createReservation', () => {
 
     expect(createReservation(params)).toEqual(params);
   });
+
+  describe('reservation collection lifecycle', () => {
+    it('records collection and return timestamps in order', () => {
+      const collectedAt = new Date('2026-01-05T13:00:00.000Z');
+      const returnedAt = new Date('2026-01-06T13:00:00.000Z');
+      const collected = markReservationCollected(
+        validReservation(),
+        collectedAt,
+      );
+      const returned = markReservationReturned(collected, returnedAt);
+
+      expect(collected.collectedAt).toEqual(collectedAt);
+      expect(returned.returnedAt).toEqual(returnedAt);
+    });
+
+    it('does not allow return before collection', () => {
+      expect(() =>
+        markReservationReturned(validReservation(), new Date()),
+      ).toThrowError('Only a collected, unreturned reservation can be returned.');
+    });
+  });
+
+  function validReservation() {
+    return createReservation({
+      id: 'reservation-lifecycle',
+      deviceId: 'device-lifecycle',
+      deviceName: 'Lifecycle device',
+      studentId: 'student-lifecycle',
+      startDate: new Date('2026-01-05T12:00:00.000Z'),
+    });
+  }
 
   it('sets the end date two days after the start date by default', () => {
     const { endDate: _endDate, ...params } = validParams;

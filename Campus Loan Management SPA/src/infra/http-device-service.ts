@@ -7,31 +7,41 @@ export type HttpClient = (
   init?: RequestInit,
 ) => Promise<Response>;
 
+export type AccessTokenProvider = (scope?: string) => Promise<string | undefined>;
+
 export class HttpDeviceService implements DeviceService {
   private readonly baseUrl: string;
   private readonly http: HttpClient;
+  private readonly getAccessToken: AccessTokenProvider;
 
   constructor(options: {
     readonly baseUrl: string;
     readonly http?: HttpClient;
+    readonly getAccessToken?: AccessTokenProvider;
   }) {
     this.baseUrl = normalizeBaseUrl(options.baseUrl);
     this.http = options.http ?? ((input, init) => fetch(input, init));
+    this.getAccessToken = options.getAccessToken ?? (async () => undefined);
   }
 
   async listDevices(): Promise<readonly Device[]> {
+    const token = await this.getAccessToken();
     const response = await this.http(`${this.baseUrl}/devices`, {
       method: 'GET',
-      headers: { Accept: 'application/json' },
+      headers: {
+        Accept: 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
     });
 
+    const body = await response.text();
     if (!response.ok) {
       throw new Error(
-        `Devices API request failed with status ${response.status}`,
+        readErrorMessage(body) ??
+          `Devices API request failed with status ${response.status}`,
       );
     }
 
-    const body = await response.text();
     if (body.trim() === '')
       throw new Error('Devices API returned an empty response');
 
@@ -48,6 +58,24 @@ export class HttpDeviceService implements DeviceService {
 
     return value.map(decodeDevice);
   }
+}
+
+function readErrorMessage(body: string): string | undefined {
+  try {
+    const value: unknown = JSON.parse(body);
+    if (
+      typeof value === 'object' &&
+      value !== null &&
+      !Array.isArray(value) &&
+      'message' in value &&
+      typeof value.message === 'string'
+    ) {
+      return value.message;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
 }
 
 function decodeDevice(value: unknown): Device {

@@ -11,8 +11,11 @@ defineProps<{ device: Device }>();
         <h2>{{ device.name }}</h2>
         <p>{{ device.brand }} {{ device.model }}</p>
       </div>
-      <span class="availability" :class="{ unavailable: device.quantity === 0 }">
-        {{ device.quantity }} available
+      <span
+        class="availability"
+        :class="{ unavailable: device.quantity === 0 }"
+      >
+        {{ device.quantity === null ? '' : `${device.quantity} available` }}
       </span>
     </header>
     <p class="description">{{ device.description }}</p>

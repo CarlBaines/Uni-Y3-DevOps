@@ -21,7 +21,15 @@ async function main(): Promise<void> {
     console.log('Adapter: CosmosReservationRepo');
   }
 
-  const result = await listReservations({ reservationRepo });
+  const result = await listReservations({
+    reservationRepo,
+    authContext: {
+      authenticated: true,
+      scopes: [],
+      roles: ['Staff'],
+      subject: 'demo-staff',
+    },
+  });
   console.log(JSON.stringify(result, null, 2));
 
   if (!result.success) {

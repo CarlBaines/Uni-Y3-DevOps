@@ -9,6 +9,8 @@ type CosmosReservationDocument = {
   studentId: string;
   startDate: string;
   endDate: string;
+  collectedAt?: string | null;
+  returnedAt?: string | null;
 };
 
 export type CosmosReservationRepoOptions = {
@@ -127,6 +129,14 @@ export class CosmosReservationRepo implements ReservationRepo {
       studentId: document.studentId,
       startDate: new Date(document.startDate),
       endDate: new Date(document.endDate),
+      collectedAt:
+        typeof document.collectedAt === 'string'
+          ? new Date(document.collectedAt)
+          : null,
+      returnedAt:
+        typeof document.returnedAt === 'string'
+          ? new Date(document.returnedAt)
+          : null,
     });
   }
 
@@ -147,6 +157,8 @@ export class CosmosReservationRepo implements ReservationRepo {
       studentId: reservation.studentId,
       startDate: reservation.startDate.toISOString(),
       endDate: reservation.endDate.toISOString(),
+      collectedAt: reservation.collectedAt?.toISOString() ?? null,
+      returnedAt: reservation.returnedAt?.toISOString() ?? null,
     };
   }
 

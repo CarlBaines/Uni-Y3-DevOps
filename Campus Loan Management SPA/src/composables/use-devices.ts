@@ -26,9 +26,12 @@ export function useDevices(): UseDevices {
       devices.value = [...(await service.listDevices())].sort((a, b) =>
         a.name.localeCompare(b.name),
       );
-    } catch {
-      console.error('Device list request failed.');
-      error.value = 'Devices could not be loaded. Please try again.';
+    } catch (requestError) {
+      console.error('Device list request failed.', requestError);
+      error.value =
+        requestError instanceof Error
+          ? requestError.message
+          : 'Devices could not be loaded. Please try again.';
     } finally {
       loading.value = false;
     }

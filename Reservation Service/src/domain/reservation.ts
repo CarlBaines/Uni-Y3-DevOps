@@ -6,6 +6,8 @@ export type Reservation = {
   startDate: Date;
   // Standard loan duration is two days
   endDate: Date;
+  collectedAt: Date | null;
+  returnedAt: Date | null;
 };
 
 export type CreateReservationParams = {
@@ -15,6 +17,8 @@ export type CreateReservationParams = {
   studentId: string;
   startDate: Date;
   endDate?: Date;
+  collectedAt?: Date | null;
+  returnedAt?: Date | null;
 };
 
 export class ReservationError extends Error {
@@ -82,6 +86,51 @@ const validateReservation = (params: CreateReservationParams): void => {
       'Reservation endDate must be a valid Date object.',
     );
   }
+  if (
+    params.collectedAt != null &&
+    (!(params.collectedAt instanceof Date) ||
+      isNaN(params.collectedAt.getTime()))
+  ) {
+    throw new ReservationError(
+      'collectedAt',
+      'Reservation collectedAt must be a valid Date object or null.',
+    );
+  }
+  if (
+    params.returnedAt != null &&
+    (!(params.returnedAt instanceof Date) ||
+      isNaN(params.returnedAt.getTime()))
+  ) {
+    throw new ReservationError(
+      'returnedAt',
+      'Reservation returnedAt must be a valid Date object or null.',
+    );
+  }
+  if (params.returnedAt != null && params.collectedAt == null) {
+    throw new ReservationError(
+      'returnedAt',
+      'A reservation must be collected before it can be returned.',
+    );
+  }
+  if (
+    params.collectedAt != null &&
+    params.collectedAt.getTime() < params.startDate.getTime()
+  ) {
+    throw new ReservationError(
+      'collectedAt',
+      'A reservation cannot be collected before its start date.',
+    );
+  }
+  if (
+    params.returnedAt != null &&
+    params.collectedAt != null &&
+    params.returnedAt.getTime() < params.collectedAt.getTime()
+  ) {
+    throw new ReservationError(
+      'returnedAt',
+      'A reservation cannot be returned before it is collected.',
+    );
+  }
 };
 
 export const createReservation = (
@@ -101,5 +150,63 @@ export const createReservation = (
     studentId: params.studentId,
     startDate: params.startDate,
     endDate,
+    collectedAt:
+      params.collectedAt == null
+        ? null
+        : new Date(params.collectedAt.getTime()),
+    returnedAt:
+      params.returnedAt == null ? null : new Date(params.returnedAt.getTime()),
+  };
+};
+
+export const markReservationCollected = (
+  reservation: Reservation,
+  collectedAt = new Date(),
+): Reservation => {
+  if (reservation.collectedAt !== null || reservation.returnedAt !== null) {
+    throw new ReservationError(
+      'collectedAt',
+      'This reservation has already been collected or returned.',
+    );
+  }
+  if (
+    !(collectedAt instanceof Date) ||
+    isNaN(collectedAt.getTime()) ||
+    collectedAt.getTime() < reservation.startDate.getTime()
+  ) {
+    throw new ReservationError(
+      'collectedAt',
+      'Collection time must be a valid date after the reservation start.',
+    );
+  }
+  return {
+    ...reservation,
+    collectedAt: new Date(collectedAt.getTime()),
+  };
+};
+
+export const markReservationReturned = (
+  reservation: Reservation,
+  returnedAt = new Date(),
+): Reservation => {
+  if (reservation.collectedAt === null || reservation.returnedAt !== null) {
+    throw new ReservationError(
+      'returnedAt',
+      'Only a collected, unreturned reservation can be returned.',
+    );
+  }
+  if (
+    !(returnedAt instanceof Date) ||
+    isNaN(returnedAt.getTime()) ||
+    returnedAt.getTime() < reservation.collectedAt.getTime()
+  ) {
+    throw new ReservationError(
+      'returnedAt',
+      'Return time must be a valid date after collection.',
+    );
+  }
+  return {
+    ...reservation,
+    returnedAt: new Date(returnedAt.getTime()),
   };
 };
